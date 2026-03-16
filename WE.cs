@@ -33,6 +33,23 @@ public static class WE{
     }
 
     /// <summary>
+    /// Создаёт главное окно
+    /// </summary>
+    /// <returns>Окно</returns>
+    public static Window CreateMainWindow(){
+        if(MainWindow != null){ throw new Exception("Главное окно уже существует!"); }
+        
+        MainWindow = new Window();
+        
+        return MainWindow;
+    }
+    
+    /// <summary>
+    /// Главное окно
+    /// </summary>
+    public static Window MainWindow{ get; private set; }
+
+    /// <summary>
     /// Остановить движок
     /// </summary>
     private static void Stop(){
