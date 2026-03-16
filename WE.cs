@@ -39,7 +39,11 @@ public static class WE{
     public static Window CreateMainWindow(){
         if(MainWindow != null){ throw new Exception("Главное окно уже существует!"); }
         
-        MainWindow = new Window();
+        MainWindow = new Window(BackgroundColor: ColorB.Red);
+        
+        RenderPanel RenderPanel = new RenderPanel();
+        
+        MainWindow.Add(RenderPanel);
         
         return MainWindow;
     }
