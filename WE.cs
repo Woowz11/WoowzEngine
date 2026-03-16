@@ -20,9 +20,15 @@ public static class WE{
     /// <param name="Render">Рендерит программу</param>
     /// </summary>
     public static void CreateCycle(Action<TickData> Update, Action<TickData> Render){
-        while(true){
-            WL.System.Tick.LimitFPS(0, 60 , Update);
-            WL.System.Tick.LimitFPS(1, 120, Render);
+        while(WE.GameDoCycle()){
+            WL.System.Tick.LimitFPS(0, 60 , TD => {
+                Update(TD);
+            });
+            WL.System.Tick.LimitFPS(1, 120, TD => {
+                WL.WoowzLib.Update();
+                
+                Render(TD);
+            });
         }
     }
 
@@ -31,5 +37,18 @@ public static class WE{
     /// </summary>
     private static void Stop(){
         Logger.Info("WoowzEngine остановлен!");
+    }
+
+    /// <summary>
+    /// Игра продолжает цикл?
+    /// </summary>
+    private static bool GameDoCycle(){
+        bool DoCycle = false;
+
+        foreach(Window Window in WL.Window.Windows){
+            DoCycle |= Window.Alive;
+        }
+        
+        return DoCycle;
     }
 }
