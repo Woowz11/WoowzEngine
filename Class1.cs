@@ -1,6 +1,7 @@
 ﻿namespace WoowzEngine;
 
-public class Class1
-{
-
+public static class Class1 {
+    public static void test(){
+        Logger.Info("hi");
+    }
 }
