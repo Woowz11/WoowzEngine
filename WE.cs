@@ -12,6 +12,9 @@ public static class WE{
             ProjectMetadata GameMetadata = Metadata ?? new ProjectMetadata("WoowzEngine Game");
 
             WL.Core.Metadata = (GameMetadata, new ProjectMetadata("WoowzEngine", new Version(/* нужно будет тут указать woowzengine */), "Woowz11", "Soon..."));
+            
+            // Ошибка, при изменении информации об ядре
+            WL.Core.OnMetadataChanged += (Project, Engine) => Engine.HasValue ? throw new Exception("Нельзя изменить информацию об ядре!") : (Project, Engine);
         }catch(Exception e){
             throw new Exception("Произошла ошибка при запуске WoowzEngine!\nИнформация: " + Metadata, e);
         }
