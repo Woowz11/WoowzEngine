@@ -7,13 +7,13 @@ public static class WE{
     /// <summary>
     /// Запускает WoowzEngine
     /// </summary>
-    public static void Initialize(ProjectInfo? GameInfo = null){
+    public static void Initialize(ProjectMetadata? Metadata = null){
         try{
-            ProjectInfo GameInfo__ = GameInfo ?? new ProjectInfo("WoowzEngine Game");
-            
-            WL.Core.SetProjectInfo(GameInfo__, new ProjectInfo("WoowzEngine", new Version(/* нужно будет тут указать woowzengine */), "Woowz11", "Soon..."));
+            ProjectMetadata GameMetadata = Metadata ?? new ProjectMetadata("WoowzEngine Game");
+
+            WL.Core.Metadata = (GameMetadata, new ProjectMetadata("WoowzEngine", new Version(/* нужно будет тут указать woowzengine */), "Woowz11", "Soon..."));
         }catch(Exception e){
-            throw new Exception("Произошла ошибка при запуске WoowzEngine!", e);
+            throw new Exception("Произошла ошибка при запуске WoowzEngine!\nИнформация: " + Metadata, e);
         }
     }
 }
