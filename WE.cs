@@ -15,6 +15,8 @@ public static class WE{
             
             // Ошибка, при изменении информации об ядре
             WL.Core.OnMetadataChanged += (Project, Engine) => Engine.HasValue ? throw new Exception("Нельзя изменить информацию об ядре!") : (Project, Engine);
+            
+            WL.Logger.Initialize();
         }catch(Exception e){
             throw new Exception("Произошла ошибка при запуске WoowzEngine!\nИнформация: " + Metadata, e);
         }

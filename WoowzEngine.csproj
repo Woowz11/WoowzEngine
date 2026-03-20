@@ -7,15 +7,16 @@
         <Configurations>Release</Configurations>
         <Platforms>AnyCPU</Platforms>
         
-        <Version>0.0.0.4</Version>
+        <Version>0.0.0.16</Version>
     </PropertyGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\WoowzLib\WoowzLib.Core\WoowzLib.Core.csproj" />
+        <ProjectReference Include="..\WoowzLib\WoowzLib.Logger\WoowzLib.Logger.csproj" />
     </ItemGroup>
 
     <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-      <Exec Command="&quot;W:\Other\WoowzLib\VersionUpdater\bin\Release\net8.0\VersionUpdater.exe&quot; &quot;W:\Other\WoowzEngine\WoowzEngine.csproj&quot;" />
+      <Exec Command="&quot;W:\Other\WoowzLib\VersionUpdater\bin\Release\net8.0\VersionUpdater.exe&quot; &quot;W:\Other\WoowzEngine\WoowzEngine.csproj&quot;&#xA;dotnet restore" />
     </Target>
     
 </Project>
