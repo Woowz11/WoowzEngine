@@ -30,7 +30,7 @@ public static class WE{
     /// <summary>
     /// Остановка WoowzEngine
     /// </summary>
-    private static void Terminate(){
-        Logger.Info("Завершение работы!");
+    private static void Terminate(CloseReason CloseReason){
+        Logger.Info("Завершение работы! " + CloseReason);
     }
 }
