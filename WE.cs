@@ -16,10 +16,10 @@ public static class WE{
             // Ошибка, при изменении информации об ядре
             WL.Core.OnMetadataChanged += (Project, Engine) => Engine.HasValue ? throw new Exception("Нельзя изменить информацию об ядре!") : (Project, Engine);
             
+            WL.Logger.Initialize();
+            
             WL.Core.EnableAutoTerminate();
             WL.Core.OnTerminate += Terminate;
-            
-            WL.Logger.Initialize();
             
             Logger.Info("Запущен WoowzEngine " + WL.Core.Metadata.Engine.Value.Version + "\nИгра: " + WL.Core.Metadata.Project.Name + " " + WL.Core.Metadata.Project.Version);
         }catch(Exception e){
