@@ -7,13 +7,14 @@
         <Configurations>Release</Configurations>
         <Platforms>AnyCPU</Platforms>
         
-        <Version>0.0.0.79</Version>
+        <Version>0.0.0.114</Version>
     </PropertyGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\WoowzLib\WoowzLib.Core\WoowzLib.Core.csproj" />
         <ProjectReference Include="..\WoowzLib\WoowzLib.Logger\WoowzLib.Logger.csproj" />
         <ProjectReference Include="..\WoowzLib\WoowzLib.System\WoowzLib.System.csproj" />
+        <ProjectReference Include="..\WoowzLib\WoowzLib.Window\WoowzLib.Window.csproj" />
     </ItemGroup>
 
     <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
